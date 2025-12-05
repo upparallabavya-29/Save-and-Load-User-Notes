@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Save & Load Notes</title>
+</head>
+<body>
+
+    <h1>User Notes</h1>
+
+    <textarea id="notesBox" rows="8" cols="40" placeholder="Write your notes here..."></textarea>
+    <br><br>
+
+    <button id="saveBtn">Save Notes</button>
+    <button id="loadBtn">Load Notes</button>
+    <button id="clearBtn">Clear Notes</button>
+
+    <script>
+        let notesBox = document.getElementById("notesBox");
+
+        window.onload = function () {
+            let savedNotes = localStorage.getItem("userNotes");
+            if (savedNotes) {
+                notesBox.value = savedNotes;
+            }
+        };
+
+    
+        document.getElementById("saveBtn").addEventListener("click", function () {
+            let text = notesBox.value.trim();
+
+            if (text === "") {
+                alert("Cannot save empty notes!");
+                return;
+            }
+
+            localStorage.setItem("userNotes", text);
+            alert("Notes saved!");
+        });
+
+
+        document.getElementById("loadBtn").addEventListener("click", function () {
+            let savedNotes = localStorage.getItem("userNotes");
+
+            if (savedNotes) {
+                notesBox.value = savedNotes;
+            } else {
+                alert("No notes found!");
+            }
+        });
+
+        document.getElementById("clearBtn").addEventListener("click", function () {
+            localStorage.removeItem("userNotes");
+            notesBox.value = "";
+            alert("Notes cleared!");
+        });
+    </script>
+
+</body>
+</html>
